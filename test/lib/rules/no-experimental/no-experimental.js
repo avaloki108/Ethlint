@@ -25,6 +25,17 @@ describe("[RULE] no-experimental: Acceptances", () => {
         Solium.reset();
         done();
     });
+
+    it("should accept 'pragma experimental ABIEncoderV2' since it is the default encoder in Solidity 0.8+", done => {
+        const code = "pragma solidity ^0.8.0; pragma experimental ABIEncoderV2; contract Foo {}",
+            errors = Solium.lint(code, userConfig);
+
+        errors.should.be.Array();
+        errors.should.be.empty();
+
+        Solium.reset();
+        done();
+    });
 });
 
 describe("[RULE] no-experimental: Rejections", function() {
