@@ -84,4 +84,17 @@ describe("[RULE] deprecated-suicide", function() {
         done();
     });
 
+    it("should warn about selfdestruct usage as it is deprecated since Solidity 0.8.18 (EIP-6049)", function(done) {
+        let code = toContract("function close () { selfdestruct(msg.sender); }"),
+            errors = Solium.lint(code, userConfig);
+
+        errors.constructor.name.should.equal("Array");
+        errors.length.should.equal(1);
+        errors[0].message.should.containEql("selfdestruct");
+        errors[0].message.should.containEql("deprecated");
+
+        Solium.reset();
+        done();
+    });
+
 });
